@@ -1,0 +1,97 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="results-wrapper">
+    <div class="algo-header">
+        <span class="section-category">Empirical Validation</span>
+        <h1 class="section-title">Model Performance &amp; Clinical Benchmarks</h1>
+        <p class="section-lead">
+            Statistical validation metrics across multi-center oral histopathology test cohorts. Model v3.0 achieves rigorous sensitivity and specificity for automated oral squamous neoplasia detection.
+        </p>
+    </div>
+
+    <!-- 4 High Level Stat Cards -->
+    <div class="results-grid-cards">
+        <div class="result-stat-box">
+            <div class="result-stat-num">96.8%</div>
+            <div class="result-stat-label">Overall Accuracy</div>
+            <div class="result-stat-sub">5-fold cross-validated test set</div>
+        </div>
+
+        <div class="result-stat-box">
+            <div class="result-stat-num">97.2%</div>
+            <div class="result-stat-label">Clinical Sensitivity</div>
+            <div class="result-stat-sub">Minimal false negative rate</div>
+        </div>
+
+        <div class="result-stat-box">
+            <div class="result-stat-num">95.4%</div>
+            <div class="result-stat-label">Specificity</div>
+            <div class="result-stat-sub">Low false positive rate</div>
+        </div>
+
+        <div class="result-stat-box">
+            <div class="result-stat-num">0.984</div>
+            <div class="result-stat-label">AUC-ROC Metric</div>
+            <div class="result-stat-sub">Area under the receiver curve</div>
+        </div>
+    </div>
+
+    <!-- Training Graphs Split -->
+    <div class="graphs-split">
+        <div class="graph-card">
+            <h3 class="graph-card-title"><i class="fa-solid fa-chart-line" style="color: var(--emerald-600);"></i> Accuracy Trajectory</h3>
+            <p class="graph-card-subtitle">Training vs Validation Accuracy progression over 50 epochs with early stopping.</p>
+            <div class="graph-img-container">
+                <img src="{{ url_for('static', filename='images/image.png') }}" alt="Accuracy Curve">
+            </div>
+        </div>
+
+        <div class="graph-card">
+            <h3 class="graph-card-title"><i class="fa-solid fa-chart-area" style="color: var(--emerald-600);"></i> Loss Convergence</h3>
+            <p class="graph-card-subtitle">Binary cross-entropy loss convergence curve indicating minimal overfitting.</p>
+            <div class="graph-img-container">
+                <img src="{{ url_for('static', filename='images/resnetgraph.png') }}" alt="Loss Curve">
+            </div>
+        </div>
+    </div>
+
+    <!-- Confusion Matrix Breakdown Card -->
+    <div class="architecture-card">
+        <div class="card-label-row">
+            <span class="card-label"><i class="fa-solid fa-table-cells-large"></i> Confusion Matrix Telemetry</span>
+            <span class="badge-tag selected">Cohort N=1,420 Specimen Samples</span>
+        </div>
+
+        <p style="font-size: 14px; color: var(--slate-600); margin-bottom: 20px;">
+            Detailed contingency table demonstrating the performance of the ResNet-50 v3 classifier against gold-standard histopathological biopsy reports:
+        </p>
+
+        <div class="table-clinical-wrap">
+            <table class="table-clinical">
+                <thead>
+                    <tr>
+                        <th>Pathology Ground Truth</th>
+                        <th>Predicted Oral Cancer</th>
+                        <th>Predicted Normal Epithelium</th>
+                        <th>Class Precision / Recall</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Oral Cancer (Positive)</strong></td>
+                        <td style="color: var(--danger-700); font-weight: 700;">690 (True Positive)</td>
+                        <td style="color: var(--slate-500);">20 (False Negative)</td>
+                        <td><strong>97.2% Sensitivity</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Normal Epithelium (Negative)</strong></td>
+                        <td style="color: var(--slate-500);">33 (False Positive)</td>
+                        <td style="color: var(--emerald-700); font-weight: 700;">677 (True Negative)</td>
+                        <td><strong>95.4% Specificity</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

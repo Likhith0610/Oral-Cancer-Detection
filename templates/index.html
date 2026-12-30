@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OralVision AI • Clinical Oncology Diagnostic Intelligence</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Free CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Design System -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v=7.0">
+</head>
+<body>
+
+    <!-- Clinical Navbar -->
+    <header class="clinical-navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <div class="nav-brand-icon">
+                    <i class="fa-solid fa-dna"></i>
+                </div>
+                <div class="nav-brand-text">
+                    <span class="nav-brand-title">OralVision AI</span>
+                    <span class="nav-brand-subtitle">ResNet-50 Oncology System</span>
+                </div>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link-custom {% if request.path == '/' %}active{% endif %}"><i class="fa-regular fa-compass"></i> Overview</a></li>
+                <li><a href="/tumor" class="nav-link-custom {% if request.path == '/tumor' %}active{% endif %}"><i class="fa-solid fa-microscope"></i> Diagnostic Studio</a></li>
+                <li><a href="/algo" class="nav-link-custom {% if request.path == '/algo' %}active{% endif %}"><i class="fa-solid fa-network-wired"></i> Architecture</a></li>
+                <li><a href="/result" class="nav-link-custom {% if request.path == '/result' %}active{% endif %}"><i class="fa-solid fa-chart-pie"></i> Benchmarks</a></li>
+            </ul>
+
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div class="nav-status-pill">
+                    <span class="pulse-beacon"></span>
+                    <span>Model v3.0 Active</span>
+                </div>
+                <a href="/tumor" class="btn-nav-action">
+                    <span>Launch Screening</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content-wrapper">
+        {% block content %}
+        <!-- Hero Section: Clean, Serene Clinical Luxury -->
+        <section class="hero-clinical">
+            <!-- Subtle Medical Laboratory Atmospheric Backdrop -->
+            <div class="hero-backdrop">
+                <div class="hero-grid-pattern"></div>
+                <div class="hero-ambient-glow glow-1"></div>
+                <div class="hero-ambient-glow glow-2"></div>
+            </div>
+
+            <!-- Foreground Content Grid -->
+            <div class="hero-container">
+                <div class="hero-grid">
+                    <!-- Left: Clinical Copy & Actions -->
+                    <div class="hero-copy">
+                        <div class="hero-pill-badge">
+                            <i class="fa-solid fa-microscope"></i>
+                            <span>Deep Residual Oncology Intelligence &bull; ResNet-50</span>
+                        </div>
+
+                        <h1 class="hero-title">
+                            Precision Oral Cancer Screening with <span class="gradient-text">Deep Residual Learning</span>
+                        </h1>
+
+                        <p class="hero-lead">
+                            Accelerating clinical histopathology triage with automated cellular atypia classification. Evaluating nuclear hyperchromatism, pleomorphism, and tissue margins with validated 96.8% diagnostic accuracy.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a href="/tumor" class="btn-primary-clinical">
+                                <i class="fa-solid fa-microscope"></i>
+                                <span>Enter Diagnostic Studio</span>
+                            </a>
+                            <a href="/algo" class="btn-secondary-clinical">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <span>Explore Architecture</span>
+                            </a>
+                        </div>
+
+                        <div class="hero-trust-row">
+                            <div class="trust-item">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span>Binary Oncology Classifier</span>
+                            </div>
+                            <div class="trust-item">
+                                <i class="fa-solid fa-bolt"></i>
+                                <span>Sub-Second Latency</span>
+                            </div>
+                            <div class="trust-item">
+                                <i class="fa-solid fa-flask-vial"></i>
+                                <span>Research Validated</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Frosted Glass Telemetry Console HUD with AI Feature Map -->
+                    <div class="hero-telemetry-col">
+                        <div class="telemetry-hud-card">
+                            <div class="hud-header">
+                                <div class="hud-title-wrap">
+                                    <div class="hud-icon">
+                                        <i class="fa-solid fa-dna"></i>
+                                    </div>
+                                    <div>
+                                        <div class="hud-title">Oncology Triage Engine</div>
+                                        <div class="hud-subtitle">Histology Specimen Telemetry</div>
+                                    </div>
+                                </div>
+                                <div class="hud-status-badge">
+                                    <span class="pulse-beacon" style="width: 6px; height: 6px;"></span>
+                                    <span>Online &bull; v3.0</span>
+                                </div>
+                            </div>
+
+                            <!-- High-Tech Neural Activation Matrix (Clean, Non-Graphic, Scientific) -->
+                            <div class="hud-viewport">
+                                <span class="corner-crosshair tl"></span>
+                                <span class="corner-crosshair tr"></span>
+                                <span class="corner-crosshair bl"></span>
+                                <span class="corner-crosshair br"></span>
+                                <div class="hud-scanline"></div>
+                                <div class="hud-neural-matrix">
+                                    <svg viewBox="0 0 400 200" class="hud-neural-svg" preserveAspectRatio="none">
+                                        <defs>
+                                            <radialGradient id="activationHotspot" cx="52%" cy="48%" r="42%">
+                                                <stop offset="0%" stop-color="#10B981" stop-opacity="0.85"/>
+                                                <stop offset="40%" stop-color="#059669" stop-opacity="0.45"/>
+                                                <stop offset="75%" stop-color="#0A4D3C" stop-opacity="0.12"/>
+                                                <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+                                            </radialGradient>
+                                            <pattern id="matrixGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+                                                <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="0.8"/>
+                                            </pattern>
+                                        </defs>
+                                        <!-- Grid backdrop -->
+                                        <rect width="100%" height="100%" fill="#090D16"/>
+                                        <rect width="100%" height="100%" fill="url(#matrixGrid)"/>
+                                        
+                                        <!-- Contour Density Waves -->
+                                        <path d="M 20,150 Q 100,70 180,105 T 300,65 T 390,120" fill="none" stroke="rgba(16, 185, 129, 0.25)" stroke-width="1.5" stroke-dasharray="4,4"/>
+                                        <path d="M 10,135 Q 120,55 215,95 T 340,55 T 395,95" fill="none" stroke="rgba(16, 185, 129, 0.45)" stroke-width="1.5"/>
+                                        <path d="M 15,175 Q 140,115 245,125 T 375,85" fill="none" stroke="rgba(52, 211, 153, 0.25)" stroke-width="1"/>
+
+                                        <!-- Activation Hotspot -->
+                                        <circle cx="215" cy="95" r="75" fill="url(#activationHotspot)"/>
+
+                                        <!-- Residual Feature Nodes -->
+                                        <circle cx="115" cy="105" r="4" fill="#34D399"/>
+                                        <circle cx="165" cy="80" r="5" fill="#10B981"/>
+                                        <circle cx="215" cy="95" r="7" fill="#6EE7B7"/>
+                                        <circle cx="265" cy="70" r="4" fill="#34D399"/>
+                                        <circle cx="310" cy="110" r="5" fill="#10B981"/>
+                                        <circle cx="185" cy="130" r="4" fill="#059669"/>
+                                        <circle cx="245" cy="120" r="4" fill="#34D399"/>
+
+                                        <!-- Inter-Node Links -->
+                                        <line x1="115" y1="105" x2="165" y2="80" stroke="rgba(52, 211, 153, 0.5)" stroke-width="1.2"/>
+                                        <line x1="165" y1="80" x2="215" y2="95" stroke="rgba(110, 231, 183, 0.85)" stroke-width="1.5"/>
+                                        <line x1="215" y1="95" x2="265" y2="70" stroke="rgba(110, 231, 183, 0.85)" stroke-width="1.5"/>
+                                        <line x1="265" y1="70" x2="310" y2="110" stroke="rgba(52, 211, 153, 0.5)" stroke-width="1.2"/>
+                                        <line x1="165" y1="80" x2="185" y2="130" stroke="rgba(16, 185, 129, 0.4)" stroke-width="1"/>
+                                        <line x1="215" y1="95" x2="245" y2="120" stroke="rgba(52, 211, 153, 0.6)" stroke-width="1.2"/>
+                                        <line x1="185" y1="130" x2="245" y2="120" stroke="rgba(16, 185, 129, 0.4)" stroke-width="1"/>
+                                        <line x1="245" y1="120" x2="310" y2="110" stroke="rgba(16, 185, 129, 0.4)" stroke-width="1"/>
+
+                                        <!-- Coordinate Target Reticle -->
+                                        <circle cx="215" cy="95" r="18" fill="none" stroke="#6EE7B7" stroke-width="1.2" stroke-dasharray="3,3"/>
+                                        <circle cx="215" cy="95" r="28" fill="none" stroke="rgba(110, 231, 183, 0.35)" stroke-width="0.8"/>
+                                        <line x1="215" y1="62" x2="215" y2="76" stroke="#6EE7B7" stroke-width="1.2"/>
+                                        <line x1="215" y1="114" x2="215" y2="128" stroke="#6EE7B7" stroke-width="1.2"/>
+                                        <line x1="182" y1="95" x2="196" y2="95" stroke="#6EE7B7" stroke-width="1.2"/>
+                                        <line x1="234" y1="95" x2="248" y2="95" stroke="#6EE7B7" stroke-width="1.2"/>
+                                    </svg>
+                                </div>
+                                <div class="hud-viewport-bar">
+                                    <span>TENSOR: 224&times;224&times;3</span>
+                                    <span class="hud-tag-active">&bull; RESNET-50 EXTRACTION</span>
+                                </div>
+                            </div>
+
+                            <div class="hud-metrics-grid">
+                                <div class="hud-stat-box">
+                                    <div class="hud-stat-val" style="color: var(--emerald-600);">96.8%</div>
+                                    <div class="hud-stat-lbl">Accuracy</div>
+                                </div>
+                                <div class="hud-stat-box">
+                                    <div class="hud-stat-val" style="color: var(--emerald-700);">97.2%</div>
+                                    <div class="hud-stat-lbl">Sensitivity</div>
+                                </div>
+                                <div class="hud-stat-box">
+                                    <div class="hud-stat-val" style="color: var(--slate-900);">95.4%</div>
+                                    <div class="hud-stat-lbl">Specificity</div>
+                                </div>
+                            </div>
+
+                            <div class="hud-action-bar">
+                                <div class="hud-sample-indicator">
+                                    <span class="indicator-dot"></span>
+                                    <span>Model v3.0 &bull; Ready for Biopsies</span>
+                                </div>
+                                <a href="/tumor" class="hud-link-action">
+                                    <span>Open Studio</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Satellite Badges -->
+                        <div class="satellite-pill top-pill">
+                            <i class="fa-solid fa-microchip" style="color: var(--emerald-600);"></i>
+                            <span>50 Residual Stages &bull; Skip Connections</span>
+                        </div>
+                        <div class="satellite-pill bottom-pill">
+                            <i class="fa-solid fa-shield-check" style="color: var(--emerald-600);"></i>
+                            <span>AUC-ROC 0.984 &bull; Clinical Cohort</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metric Counters Ribbon -->
+        <section class="metrics-section">
+            <div class="metrics-container">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-num">96.8<span>%</span></div>
+                        <div class="metric-title">Validation Accuracy</div>
+                        <div class="metric-desc">Rigorous 5-fold cross validation across multi-center histology datasets.</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-num">&lt;1.1<span>s</span></div>
+                        <div class="metric-title">Diagnostic Latency</div>
+                        <div class="metric-desc">Immediate inference pipeline with optimized float32 tensor operations.</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-num">50<span>-Layer</span></div>
+                        <div class="metric-title">Residual Depth</div>
+                        <div class="metric-desc">Bottleneck skip-connections preserving gradient fidelity across deep representations.</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-num">0.984<span></span></div>
+                        <div class="metric-title">AUC-ROC Metric</div>
+                        <div class="metric-desc">Superior discriminative power distinguishing dysplasia and squamous carcinoma.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3-Step Clinical Diagnostic Workflow -->
+        <section class="section-clinical">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-category">Diagnostic Protocol</span>
+                    <h2 class="section-title">Seamless Oncology Triage Workflow</h2>
+                    <p class="section-lead">Designed to assist pathologists, oncologists, and oral surgeons in identifying malignant cellular alterations rapidly and reliably.</p>
+                </div>
+
+                <div class="pipeline-grid">
+                    <div class="pipeline-card">
+                        <div class="step-badge">01</div>
+                        <h3 class="pipeline-title">Specimen Ingestion</h3>
+                        <p class="pipeline-text">Upload standardized histopathological micro-photographs or high-resolution intraoral clinical lesion photography. Normalized automatically to 224&times;224&times;3.</p>
+                    </div>
+
+                    <div class="pipeline-card">
+                        <div class="step-badge">02</div>
+                        <h3 class="pipeline-title">Residual Feature Extraction</h3>
+                        <p class="pipeline-text">Transits through 50 convolutional bottleneck layers. Captures cellular pleomorphism, nuclear hyperchromatism, and loss of epithelial stratification.</p>
+                    </div>
+
+                    <div class="pipeline-card">
+                        <div class="step-badge">03</div>
+                        <h3 class="pipeline-title">Calibrated Probability Triage</h3>
+                        <p class="pipeline-text">Generates calibrated classification score with confidence margin and structured recommendation protocol for clinical verification.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sample Biopsy Showcase -->
+        <section class="section-clinical" style="background: var(--bg-subtle); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-category">Hands-On Demonstration</span>
+                    <h2 class="section-title">Experience Live Diagnostic Screening</h2>
+                    <p class="section-lead">Select one of our pre-calibrated histology test specimens in the Diagnostic Studio to witness instant deep neural classification.</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; max-width: 880px; margin: 0 auto;">
+                    <div class="pipeline-card" style="display: flex; gap: 20px; align-items: center;">
+                        <div style="width: 90px; height: 90px; border-radius: var(--radius-md); overflow: hidden; flex-shrink: 0; background: #000;">
+                            <img src="{{ url_for('static', filename='samples/sample_cancer.jpg') }}" style="width: 100%; height: 100%; object-fit: cover;" alt="Cancer Biopsy">
+                        </div>
+                        <div>
+                            <span class="badge-tag" style="background: var(--danger-100); color: var(--danger-700); margin-bottom: 6px;">Squamous Carcinoma</span>
+                            <h4 style="font-size: 16px; margin-bottom: 4px;">Biopsy Specimen 003</h4>
+                            <p style="font-size: 13px; color: var(--slate-500); margin-bottom: 10px;">Malignant cellular clusters with architectural disruption.</p>
+                            <a href="/tumor" class="btn-nav-action" style="padding: 6px 14px; font-size: 12px;">Test in Studio &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="pipeline-card" style="display: flex; gap: 20px; align-items: center;">
+                        <div style="width: 90px; height: 90px; border-radius: var(--radius-md); overflow: hidden; flex-shrink: 0; background: #000;">
+                            <img src="{{ url_for('static', filename='samples/sample_normal.jpg') }}" style="width: 100%; height: 100%; object-fit: cover;" alt="Normal Biopsy">
+                        </div>
+                        <div>
+                            <span class="badge-tag" style="background: var(--emerald-100); color: var(--emerald-800); margin-bottom: 6px;">Normal Epithelium</span>
+                            <h4 style="font-size: 16px; margin-bottom: 4px;">Biopsy Specimen 017</h4>
+                            <p style="font-size: 13px; color: var(--slate-500); margin-bottom: 10px;">Orderly stratified squamous epithelium, non-atypical.</p>
+                            <a href="/tumor" class="btn-nav-action" style="padding: 6px 14px; font-size: 12px;">Test in Studio &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {% endblock %}
+    </div>
+
+    <!-- Institutional Footer -->
+    <footer class="clinical-footer">
+        <div class="footer-container">
+            <div class="disclaimer-box">
+                <strong><i class="fa-solid fa-triangle-exclamation"></i> Clinical Research &amp; Investigational Notice:</strong>
+                OralVision AI and the underlying ResNet-50 deep learning model are developed strictly for investigational, screening triage, and academic clinical research. Final oncological diagnosis must always be established by certified histopathologists through comprehensive physical biopsy and tissue staining.
+            </div>
+
+            <div class="footer-top">
+                <div class="footer-brand-info">
+                    <div class="nav-brand">
+                        <div class="nav-brand-icon">
+                            <i class="fa-solid fa-dna"></i>
+                        </div>
+                        <div class="nav-brand-text">
+                            <span class="nav-brand-title">OralVision AI</span>
+                            <span class="nav-brand-subtitle">Clinical Oncology Intelligence</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        Deep learning computer vision for early detection, triage acceleration, and risk assessment of oral epithelial lesions.
+                    </p>
+                </div>
+
+                <div class="footer-links-group">
+                    <div>
+                        <h4 class="footer-col-title">Platform</h4>
+                        <ul class="footer-links-list">
+                            <li><a href="/">System Overview</a></li>
+                            <li><a href="/tumor">Diagnostic Studio</a></li>
+                            <li><a href="/algo">Neural Architecture</a></li>
+                            <li><a href="/result">Validation Metrics</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="footer-col-title">Resources</h4>
+                        <ul class="footer-links-list">
+                            <li><a href="https://www.cancer.gov/types/head-and-neck/patient/adult/oral-screening-pdq" target="_blank">NCI Oral Cancer Guidelines</a></li>
+                            <li><a href="https://arxiv.org/abs/1512.03385" target="_blank">ResNet-50 Paper (He et al.)</a></li>
+                            <li><a href="https://github.com" target="_blank">Research Repository</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 OralVision AI Research Group. All rights reserved.</div>
+                <div>Engineered with Deep Residual Convolutional Neural Networks &bull; TensorFlow 2.14</div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

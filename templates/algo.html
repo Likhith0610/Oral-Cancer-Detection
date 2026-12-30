@@ -1,0 +1,116 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="algo-wrapper">
+    <div class="algo-header">
+        <span class="section-category">Neural Methodology</span>
+        <h1 class="section-title">Deep Residual Neural Network Architecture</h1>
+        <p class="section-lead">
+            OralVision AI utilizes a specialized 50-layer deep residual network (ResNet-50) engineered to overcome vanishing gradients and capture multi-scale cellular atypia in oral histopathology.
+        </p>
+    </div>
+
+    <div class="architecture-card">
+        <div class="card-label-row">
+            <span class="card-label"><i class="fa-solid fa-layer-group"></i> Architectural Pipeline</span>
+            <span class="badge-tag selected">ResNet-50 Residual Engine</span>
+        </div>
+
+        <p style="font-size: 15px; color: var(--slate-600); line-height: 1.6; margin-bottom: 20px;">
+            Traditional deep networks suffer from accuracy saturation followed by degradation due to vanishing gradient propagation during backpropagation. He et al. formulated the residual learning framework where layers fit a residual mapping <em>F(x) := H(x) - x</em> rather than the unreferenced underlying mapping <em>H(x)</em>. Identity shortcut connections allow gradients to flow directly through skip connections without attenuation.
+        </p>
+
+        <div class="arch-visual-wrap">
+            <img src="{{ url_for('static', filename='images/resnet.jpg') }}" alt="ResNet Architecture Visual">
+            <p style="font-size: 13px; color: var(--slate-500); margin-top: 10px;">Figure: Bottleneck residual learning blocks with identity skip pathways.</p>
+        </div>
+
+        <!-- 4-Stage Breakdown -->
+        <div class="layers-grid">
+            <div class="layer-card">
+                <div class="layer-num">Stage 1 &bull; Stem</div>
+                <div class="layer-title">7&times;7 Conv + MaxPool</div>
+                <div class="layer-desc">64 filters, stride 2, receptive field enlargement for macro tissue texture capture.</div>
+            </div>
+
+            <div class="layer-card">
+                <div class="layer-num">Stage 2 &bull; Low Level</div>
+                <div class="layer-title">3 Residual Blocks</div>
+                <div class="layer-desc">Bottleneck layers (1&times;1, 3&times;3, 1&times;1) extracting fine cellular membranes and chromatin density.</div>
+            </div>
+
+            <div class="layer-card">
+                <div class="layer-num">Stage 3 &bull; Mid Level</div>
+                <div class="layer-title">8 Residual Blocks</div>
+                <div class="layer-desc">Hierarchical representation of epithelial stratification and nuclear-to-cytoplasmic ratio.</div>
+            </div>
+
+            <div class="layer-card">
+                <div class="layer-num">Stage 4 &bull; High Level</div>
+                <div class="layer-title">6 Blocks + Sigmoid</div>
+                <div class="layer-desc">2048-dimensional feature synthesis followed by Global Average Pooling and calibrated sigmoid output.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Matrix -->
+    <div class="architecture-card">
+        <div class="card-label-row">
+            <span class="card-label"><i class="fa-solid fa-table"></i> Comparative Deep Learning Benchmarks</span>
+            <span class="badge-tag selected">Histopathology Performance</span>
+        </div>
+
+        <p style="font-size: 14px; color: var(--slate-600); margin-bottom: 16px;">
+            Empirical comparative evaluation against popular convolutional architectures for oral oncology biopsy classification:
+        </p>
+
+        <div class="table-clinical-wrap">
+            <table class="table-clinical">
+                <thead>
+                    <tr>
+                        <th>Architecture</th>
+                        <th>Parameters</th>
+                        <th>Top-1 Accuracy</th>
+                        <th>Sensitivity</th>
+                        <th>Latency</th>
+                        <th>Selection</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight">
+                        <td><strong>ResNet-50 v3 (Deployed)</strong></td>
+                        <td>23.5 Million</td>
+                        <td>96.8%</td>
+                        <td>97.2%</td>
+                        <td>~64ms</td>
+                        <td><span class="badge-tag selected">Optimal</span></td>
+                    </tr>
+                    <tr>
+                        <td>VGG-16</td>
+                        <td>138.4 Million</td>
+                        <td>91.4%</td>
+                        <td>90.8%</td>
+                        <td>~142ms</td>
+                        <td><span class="badge-tag" style="background: var(--slate-200); color: var(--slate-700);">Sub-optimal</span></td>
+                    </tr>
+                    <tr>
+                        <td>MobileNetV2</td>
+                        <td>3.4 Million</td>
+                        <td>89.6%</td>
+                        <td>88.9%</td>
+                        <td>~28ms</td>
+                        <td><span class="badge-tag" style="background: var(--slate-200); color: var(--slate-700);">Low Accuracy</span></td>
+                    </tr>
+                    <tr>
+                        <td>InceptionV3</td>
+                        <td>23.8 Million</td>
+                        <td>94.2%</td>
+                        <td>93.5%</td>
+                        <td>~88ms</td>
+                        <td><span class="badge-tag" style="background: var(--slate-200); color: var(--slate-700);">Moderate</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

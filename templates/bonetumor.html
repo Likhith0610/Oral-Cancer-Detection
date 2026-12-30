@@ -1,0 +1,373 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="studio-wrapper">
+    <div class="studio-card">
+        <div class="studio-header">
+            <div class="hero-pill-badge" style="margin-bottom: 12px;">
+                <i class="fa-solid fa-microscope"></i>
+                <span>Automated Histopathological Triage</span>
+            </div>
+            <h1 class="studio-title">Oral Oncology Diagnostic Studio</h1>
+            <p class="studio-subtitle">
+                Upload a microscopic biopsy or high-resolution intraoral clinical lesion photograph for instant deep residual classification.
+            </p>
+        </div>
+
+        {% if error %}
+        <div style="background: var(--danger-50); border: 1px solid var(--danger-border); color: var(--danger-700); padding: 14px 18px; border-radius: var(--radius-md); margin-bottom: 24px; font-size: 14px; display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span>{{ error }}</span>
+        </div>
+        {% endif %}
+
+        <form id="diagnosticForm" action="{{ url_for('tumor') }}" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="sample_choice" id="sampleChoiceInput" value="">
+
+            <!-- Drag and Drop Dropzone -->
+            <div class="dropzone-area" id="dropzoneArea" onclick="triggerFileInput()">
+                <div class="dropzone-icon">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <h3 class="dropzone-headline">Drag &amp; drop your specimen image here</h3>
+                <p class="dropzone-hint">Supports JPEG, PNG, or TIFF files up to 25MB (Auto-cropped to 224&times;224)</p>
+                <div class="dropzone-actions-row">
+                    <button type="button" class="btn-file-select" onclick="event.stopPropagation(); triggerFileInput();">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <span>Browse Files</span>
+                    </button>
+                    <button type="button" class="btn-file-select" onclick="event.stopPropagation(); openCamera();">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>Use Camera</span>
+                    </button>
+                </div>
+                <input type="file" id="fileInput" name="file" accept="image/*" style="display: none;" onchange="handleFileSelected(event)">
+            </div>
+
+            <!-- Image Preview Box -->
+            <div class="preview-container" id="previewContainer">
+                <div class="preview-grid">
+                    <div class="preview-image-box">
+                        <span class="corner-crosshair tl"></span>
+                        <span class="corner-crosshair tr"></span>
+                        <span class="corner-crosshair bl"></span>
+                        <span class="corner-crosshair br"></span>
+                        <img id="previewImg" src="" alt="Specimen Preview">
+                    </div>
+                    <div class="preview-details">
+                        <div class="preview-badge">
+                            <i class="fa-solid fa-check"></i>
+                            <span>Specimen Ready for Triage</span>
+                        </div>
+                        <h4 class="preview-filename" id="previewFilename">specimen.jpg</h4>
+                        <p class="preview-meta" id="previewMeta">224 &times; 224 px &bull; Image Tensor Prepped</p>
+                        <button type="button" class="btn-remove-specimen" onclick="clearSpecimen()">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Clear &amp; Select Different Image</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Sample Picker -->
+            <div class="sample-picker-block">
+                <div class="sample-picker-title">
+                    <i class="fa-solid fa-vial-circle-check"></i>
+                    <span>Or Select a Calibrated Test Biopsy</span>
+                </div>
+                <div class="sample-picker-grid">
+                    <div class="sample-card" onclick="selectSample('sample_cancer.jpg', 'Biopsy Specimen 003', 'Malignant Squamous Carcinoma')">
+                        <div class="sample-thumb">
+                            <img src="{{ url_for('static', filename='samples/sample_cancer.jpg') }}" alt="Cancer Sample">
+                        </div>
+                        <div class="sample-info">
+                            <div class="sample-name">Specimen 003</div>
+                            <div class="sample-tag cancer">&bull; Squamous Carcinoma</div>
+                        </div>
+                    </div>
+
+                    <div class="sample-card" onclick="selectSample('sample_normal.jpg', 'Biopsy Specimen 017', 'Normal Healthy Epithelium')">
+                        <div class="sample-thumb">
+                            <img src="{{ url_for('static', filename='samples/sample_normal.jpg') }}" alt="Normal Sample">
+                        </div>
+                        <div class="sample-info">
+                            <div class="sample-name">Specimen 017</div>
+                            <div class="sample-tag">&bull; Normal Oral Cavity</div>
+                        </div>
+                    </div>
+
+                    <div class="sample-card" onclick="selectSample('sample_biopsy.jpg', 'Histology Case 14726', 'Cellular Biopsy Tissue')">
+                        <div class="sample-thumb">
+                            <img src="{{ url_for('static', filename='samples/sample_biopsy.jpg') }}" alt="Biopsy Sample">
+                        </div>
+                        <div class="sample-info">
+                            <div class="sample-name">Case 14726</div>
+                            <div class="sample-tag">&bull; Cellular Tissue Slice</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Action -->
+            <div class="submit-action-wrap">
+                <button type="button" id="btnSubmit" class="btn-analyze-large" onclick="executeScan()" disabled>
+                    <i class="fa-solid fa-brain"></i>
+                    <span>Execute Neural Diagnostic</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Real-Time Scan Simulation Overlay -->
+<div class="scan-overlay" id="scanOverlay">
+    <div class="scan-box">
+        <span class="corner-crosshair tl"></span>
+        <span class="corner-crosshair tr"></span>
+        <span class="corner-crosshair bl"></span>
+        <span class="corner-crosshair br"></span>
+        <div class="scan-laser"></div>
+        <img id="overlayPreviewImg" src="" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.6;" alt="Scan Specimen">
+    </div>
+    <div class="scan-text-status" id="scanStatusTitle">Processing Neural Inference...</div>
+    <div class="scan-subtext" id="scanStatusSub">Extracting 2048-dimensional feature vector across 50 residual stages</div>
+</div>
+
+<!-- Live Camera Capture Modal -->
+<div class="camera-modal" id="cameraModal">
+    <div class="camera-modal-box">
+        <div class="camera-modal-header">
+            <div class="camera-modal-title">
+                <i class="fa-solid fa-camera"></i>
+                <span>Capture Specimen Photo</span>
+            </div>
+            <button type="button" class="btn-camera-close" onclick="closeCamera()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="camera-video-wrap">
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <canvas id="cameraCanvas" style="display: none;"></canvas>
+            <span class="corner-crosshair tl"></span>
+            <span class="corner-crosshair tr"></span>
+            <span class="corner-crosshair bl"></span>
+            <span class="corner-crosshair br"></span>
+        </div>
+        <div class="camera-error" id="cameraError"></div>
+        <div class="camera-modal-controls">
+            <button type="button" class="btn-file-select" id="btnSwitchCamera" onclick="switchCamera()" style="display: none;">
+                <i class="fa-solid fa-rotate"></i>
+                <span>Switch Camera</span>
+            </button>
+            <button type="button" class="btn-analyze-large" id="btnCapturePhoto" onclick="capturePhoto()" style="min-width: 0; padding: 14px 32px;">
+                <i class="fa-solid fa-circle-dot"></i>
+                <span>Capture Photo</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const dropzone = document.getElementById('dropzoneArea');
+    const fileInput = document.getElementById('fileInput');
+    const previewContainer = document.getElementById('previewContainer');
+    const previewImg = document.getElementById('previewImg');
+    const overlayPreviewImg = document.getElementById('overlayPreviewImg');
+    const previewFilename = document.getElementById('previewFilename');
+    const previewMeta = document.getElementById('previewMeta');
+    const btnSubmit = document.getElementById('btnSubmit');
+    const sampleChoiceInput = document.getElementById('sampleChoiceInput');
+    const scanOverlay = document.getElementById('scanOverlay');
+    const scanStatusTitle = document.getElementById('scanStatusTitle');
+    const scanStatusSub = document.getElementById('scanStatusSub');
+
+    const cameraModal = document.getElementById('cameraModal');
+    const cameraVideo = document.getElementById('cameraVideo');
+    const cameraCanvas = document.getElementById('cameraCanvas');
+    const cameraError = document.getElementById('cameraError');
+    const btnSwitchCamera = document.getElementById('btnSwitchCamera');
+    let cameraStream = null;
+    let currentFacingMode = 'environment';
+
+    function triggerFileInput() {
+        fileInput.click();
+    }
+
+    // Camera Capture
+    async function openCamera() {
+        cameraError.style.display = 'none';
+        cameraModal.style.display = 'flex';
+        await startCameraStream(currentFacingMode);
+    }
+
+    async function startCameraStream(facingMode) {
+        stopCameraStream();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showCameraError('Camera access is not supported in this browser.');
+            return;
+        }
+        try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: { ideal: facingMode } },
+                audio: false
+            });
+            cameraVideo.srcObject = cameraStream;
+            if (navigator.mediaDevices.enumerateDevices) {
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                const videoInputs = devices.filter(function(d) { return d.kind === 'videoinput'; });
+                btnSwitchCamera.style.display = videoInputs.length > 1 ? 'inline-flex' : 'none';
+            }
+        } catch (err) {
+            let msg = 'Unable to access camera. Please check permissions and try again.';
+            if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+                msg = 'Camera permission was denied. Please allow camera access in your browser settings and try again.';
+            } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+                msg = 'No camera device was found on this system.';
+            } else if (err.name === 'NotReadableError') {
+                msg = 'The camera is already in use by another application.';
+            }
+            showCameraError(msg);
+        }
+    }
+
+    function showCameraError(msg) {
+        cameraError.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i><span></span>';
+        cameraError.querySelector('span').textContent = msg;
+        cameraError.style.display = 'flex';
+    }
+
+    function switchCamera() {
+        currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+        startCameraStream(currentFacingMode);
+    }
+
+    function stopCameraStream() {
+        if (cameraStream) {
+            cameraStream.getTracks().forEach(function(track) { track.stop(); });
+            cameraStream = null;
+        }
+    }
+
+    function closeCamera() {
+        stopCameraStream();
+        cameraModal.style.display = 'none';
+    }
+
+    function capturePhoto() {
+        if (!cameraStream || !cameraVideo.videoWidth) {
+            showCameraError('Camera is still starting up — please wait a moment and try again.');
+            return;
+        }
+        cameraCanvas.width = cameraVideo.videoWidth;
+        cameraCanvas.height = cameraVideo.videoHeight;
+        cameraCanvas.getContext('2d').drawImage(cameraVideo, 0, 0, cameraCanvas.width, cameraCanvas.height);
+        cameraCanvas.toBlob(function(blob) {
+            if (!blob) {
+                showCameraError('Failed to capture photo. Please try again.');
+                return;
+            }
+            const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+            const file = new File([blob], 'camera-capture-' + timestamp + '.jpg', { type: 'image/jpeg' });
+            const dataTransfer = new DataTransfer();
+            dataTransfer.items.add(file);
+            fileInput.files = dataTransfer.files;
+            displayFilePreview(file);
+            closeCamera();
+        }, 'image/jpeg', 0.92);
+    }
+
+    window.addEventListener('beforeunload', stopCameraStream);
+
+    // Drag and Drop events
+    ['dragenter', 'dragover'].forEach(function(eventName) {
+        dropzone.addEventListener(eventName, function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.classList.add('dragover');
+        });
+    });
+
+    ['dragleave', 'drop'].forEach(function(eventName) {
+        dropzone.addEventListener(eventName, function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.classList.remove('dragover');
+        });
+    });
+
+    dropzone.addEventListener('drop', function(e) {
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) {
+            fileInput.files = files;
+            displayFilePreview(files[0]);
+        }
+    });
+
+    function handleFileSelected(event) {
+        if (event.target.files && event.target.files[0]) {
+            displayFilePreview(event.target.files[0]);
+        }
+    }
+
+    function displayFilePreview(file) {
+        sampleChoiceInput.value = '';
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const dataUrl = e.target.result;
+            previewImg.src = dataUrl;
+            overlayPreviewImg.src = dataUrl;
+            previewFilename.textContent = file.name;
+            const sizeKB = (file.size / 1024).toFixed(1);
+            previewMeta.innerHTML = sizeKB + ' KB &bull; Direct Upload Specimen';
+            previewContainer.style.display = 'block';
+            dropzone.style.display = 'none';
+            btnSubmit.disabled = false;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function selectSample(filename, name, note) {
+        fileInput.value = '';
+        sampleChoiceInput.value = filename;
+        const sampleUrl = '/static/samples/' + filename;
+        previewImg.src = sampleUrl;
+        overlayPreviewImg.src = sampleUrl;
+        previewFilename.textContent = name + ' (' + filename + ')';
+        previewMeta.innerHTML = 'Calibrated Biopsy &bull; ' + note;
+        previewContainer.style.display = 'block';
+        dropzone.style.display = 'none';
+        btnSubmit.disabled = false;
+    }
+
+    function clearSpecimen() {
+        fileInput.value = '';
+        sampleChoiceInput.value = '';
+        previewImg.src = '';
+        overlayPreviewImg.src = '';
+        previewContainer.style.display = 'none';
+        dropzone.style.display = 'block';
+        btnSubmit.disabled = true;
+    }
+
+    function executeScan() {
+        scanOverlay.style.display = 'flex';
+        const stages = [
+            { title: "Normalizing Tensor Space...", sub: "Rescaling pixel matrix to [0, 1] across (224, 224, 3)" },
+            { title: "Residual Feature Extraction...", sub: "Processing Bottleneck Blocks & Identity Shortcuts" },
+            { title: "Global Average Pooling...", sub: "Compressing 7x7x2048 activation maps into latent vector" },
+            { title: "Calibrating Sigmoid Margin...", sub: "Computing decision boundary probability score" }
+        ];
+
+        let index = 0;
+        const interval = setInterval(function() {
+            if (index < stages.length) {
+                scanStatusTitle.textContent = stages[index].title;
+                scanStatusSub.textContent = stages[index].sub;
+                index++;
+            } else {
+                clearInterval(interval);
+                document.getElementById('diagnosticForm').submit();
+            }
+        }, 320);
+    }
+</script>
+{% endblock %}
